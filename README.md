@@ -1,15 +1,43 @@
 # Vetting Kepler Planet Candidates with Machine Learning
 
-ESILV A4 - Machine Learning project (Prof. Nédra Mellouli), Group Diawara, Courcelle, Chen, Delavictoire
-Mohamed Diawara, Dorian Courcelle, Marc Chen, Raphael Delavictoire
+NASA's Kepler telescope recorded 9,564 transit signals, small periodic dips in a star's brightness. Some are planets, many are impostors such as eclipsing binary stars. This project trains a classifier on catalogue measurements to tell them apart and to rank the candidates still undecided in 2017.
 
-**Status: Week 4 - Final submission.**
+![3D interface: the Kepler Vetting Observatory](docs/observatory.png)
+
+*The 3D interface built for the project, `interface/kepler_vetting_observatory.html`: download it and open it in a browser.*
+
+## Key results
+
+Final model: LightGBM, scored once on 1,464 signals around stars it had never seen.
+
+| | PR-AUC |
+|---|---|
+| Baseline (logistic regression, 6 basic features) | 0.643 |
+| **Final model** | **0.990** |
+
+- At the threshold set for 99 % precision, it announces 412 planets and 3 of them are wrong.
+- **Time-travel check:** of the 100 candidates of 2017 it trusted most, 84 have since been confirmed and none rejected.
+- Data leaks, including information added by follow-up observations, were measured and removed before modelling.
+
+Details are in the [final report](report/Report_Group_Diawara_Courcelle_Chen_Delavictoire.pdf).
+
+## Team and my role
+
+ESILV A4 Machine Learning project (Prof. Nédra Mellouli): Mohamed Diawara, Dorian Courcelle, **Marc Chen**, Raphael Delavictoire.
+
+My part (see [CONTRIBUTIONS](ai_governance/CONTRIBUTIONS.md)):
+- analysis of the follow-up data leak;
+- comparison of eight model families, stability selection, hyperparameter search and choice of the final model;
+- export of the interface data and the 3D interface.
+
+This is my fork of the [team repository](https://github.com/Mehdy03055/kepler-exoplanet-vetting).
 
 ## Structure
 ```
 kepler-exoplanet-vetting/   (Moodle archive: Group_Diawara_Courcelle_Chen_Delavictoire_DS_Project)
 |- requirements.txt            pinned versions
 |- README.md
+|- docs/                       screenshot used in this README
 |- data/                       the two snapshots of the KOI cumulative table
 |- notebooks/
 |  |- 01_week1_dataset_inspection.ipynb   load, consistency, labels, missing values, provenance
